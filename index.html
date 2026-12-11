@@ -6,263 +6,121 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ZINO AI</title>
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 body{
- margin:0;
- background:#050510;
- color:white;
- font-family:Arial,sans-serif;
+background:#03030b;color:white;font-family:Arial,sans-serif;
+min-height:100vh;overflow-x:hidden;
 }
-header{
- padding:22px 7%;
- border-bottom:1px solid #292044;
- display:flex;
- justify-content:space-between;
+body:before{
+content:"";position:fixed;inset:0;z-index:-2;
+background:
+radial-gradient(ellipse at 80% 20%,#42106c66,transparent 45%),
+radial-gradient(ellipse at 15% 70%,#071e5d88,transparent 45%),
+linear-gradient(135deg,#03030b,#09051c,#02030b);
 }
-.logo{font-size:26px;font-weight:bold;letter-spacing:3px}
-.logo span{color:#a78bfa}
-main{text-align:center;padding:45px 15px}
-.tag{color:#bba5ff;letter-spacing:3px;font-size:12px}
-h1{font-size:55px;margin:20px}
-h1 span{color:#a78bfa}
-p{color:#aaa}
-#brainArea{height:320px;max-width:600px;margin:auto}
-#brainCanvas{width:100%;height:100%}
-.chat{
- max-width:650px;margin:15px auto;
- display:flex;padding:10px;
- background:#17142b;border:1px solid #7658bb;
- border-radius:16px;gap:10px;
+.stars{
+position:fixed;inset:0;z-index:-1;pointer-events:none;
+background-image:radial-gradient(white 1px,transparent 1px);
+background-size:55px 55px;opacity:.25;
 }
-input{
- flex:1;min-width:0;background:transparent;
- border:0;outline:0;color:white;padding:12px;
+nav{
+padding:22px 7%;display:flex;justify-content:space-between;
+align-items:center;border-bottom:1px solid #ffffff15;
 }
+.logo{font-size:25px;font-weight:900;color:#bc68ff}
+nav span{color:#b77aff;font-size:12px}
+main{max-width:1000px;margin:auto;padding:75px 20px;text-align:center}
+.tag{color:#b46aff;letter-spacing:4px;font-size:12px}
+h1{font-size:clamp(42px,9vw,75px);margin:20px 0}
+h1 span{color:#b65cff;text-shadow:0 0 30px #9d30ff}
+.desc{color:#aaa;line-height:1.8;max-width:550px;margin: auto}
 button{
- background:linear-gradient(120deg,#8855ff,#328bff);
- border:0;border-radius:12px;padding:13px 22px;
- color:white;font-weight:bold;
+background:linear-gradient(90deg,#7525cf,#b34cff);
+border:0;color:white;padding:15px 30px;border-radius:10px;
+font-weight:bold;cursor:pointer;margin:30px 0;
 }
-#reply{margin:20px auto;color:#d5cafa}
-footer{margin-top:45px;color:#777;font-size:12px}
+.panel{
+background:#101020cc;border:1px solid #8e43cc55;
+border-radius:18px;padding:24px;margin:20px auto;
+max-width:750px;text-align:left;
+box-shadow:0 0 35px #711bc522;
+}
+.panel h3{color:#c38aff;margin-bottom:18px}
+.terminal{color:#7effb0;font-family:monospace;line-height:2}
+.chart{
+height:170px;display:flex;align-items:end;gap:7px;
+border-bottom:1px solid #444;padding:10px 0;
+}
+.bar{flex:1;border-radius:4px 4px 0 0;
+background:linear-gradient(#a64cff,#422078);
+box-shadow:0 0 10px #a64cff66}
+.market{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.green{color:#35e99b}
+footer{padding:30px;text-align:center;color:#777;font-size:12px}
 </style>
-@media (max-width: 600px) {
-  header {
-    padding: 15px;
-  }
-
-  .logo {
-    font-size: 20px;
-  }
-
-  main {
-    padding: 25px 12px;
-  }
-
-  h1 {
-    font-size: 34px;
-  }
-
-  #brainArea {
-    width: 100%;
-    height: 260px;
-  }
-
-  #brainCanvas {
-    width: 100%;
-    height: 100%;
-  }
-
-  .chat {
-    width: 100%;
-    gap: 5px;
-  }
-
-  input {
-    font-size: 13px;
-    padding: 10px 5px;
-  }
-
-  button {
-    padding: 12px;
-  }
-}
 </head>
 <body>
-<header>
- <div class="logo"><span>ZINO</span> AI</div>
- <div>✦ SYSTEM ONLINE</div>
-</header>
+<div class="stars"></div>
+<nav>
+<div class="logo">✦ ZINO AI</div>
+<span>GLOBAL INTELLIGENCE SYSTEM</span>
+</nav>
 <main>
-    <div id="authBox">
-  <h2>Welcome to ZINO AI</h2>
-  <input id="email" type="email" placeholder="Your email">
-  <input id="password" type="password" placeholder="Your password">
-  <button onclick="signUp()">Create account</button>
-  <button onclick="signIn()">Login</button>
-  <p id="authMessage"></p>
+<div class="tag">WELCOME TO THE FUTURE</div>
+<h1>YOUR WORLD.<br><span>YOUR AI.</span></h1>
+<p class="desc">
+Explore the universe of artificial intelligence.
+Technology, cyber intelligence and financial markets
+in one powerful experience.
+</p>
+<button onclick="document.getElementById('terminal').scrollIntoView({behavior:'smooth'})">
+EXPLORE ZINO AI
+</button>
+
+<div class="panel">
+<h3>◈ SYSTEM TERMINAL</h3>
+<div class="terminal" id="terminal">
+> ZINO AI SYSTEM INITIALIZED<br>
+> CONNECTING TO GLOBAL NETWORK...<br>
+> ARTIFICIAL INTELLIGENCE: ONLINE<br>
+> SECURITY STATUS: ACTIVE<br>
+> WELCOME, USER.
 </div>
- <div class="tag">NEXT GENERATION INTELLIGENCE</div>
- <h1>Meet your <span>new mind.</span></h1>
- <p>One intelligence. Every language. Endless possibilities.</p>
- <div id="brainArea">
-  <canvas id="brainCanvas"></canvas>
- </div>
- <div class="chat">
-  <input id="question" placeholder="Ask ZINO anything...">
-  <button onclick="ask()">SEND ↗</button>
- </div>
- <div id="reply">Hello! I'm ZINO AI.</div>
- <footer>© 2026 ZINO AI</footer>
+</div>
+
+<div class="panel">
+<h3>📈 XAUUSD — GOLD MARKET</h3>
+<div class="market">
+<span>GOLD / USD</span>
+<span class="green">MARKET CHART</span>
+</div>
+<div class="chart">
+<div class="bar" style="height:35%"></div>
+<div class="bar" style="height:48%"></div>
+<div class="bar" style="height:40%"></div>
+<div class="bar" style="height:65%"></div>
+<div class="bar" style="height:55%"></div>
+<div class="bar" style="height:75%"></div>
+<div class="bar" style="height:68%"></div>
+<div class="bar" style="height:90%"></div>
+<div class="bar" style="height:80%"></div>
+<div class="bar" style="height:100%"></div>
+</div>
+<p style="color:#999;font-size:12px;margin-top:15px">
+DEMO VISUAL — NOT LIVE MARKET DATA
+</p>
+</div>
+
+<div class="panel">
+<h3>💻 CYBER INTELLIGENCE</h3>
+<div class="terminal">
+> MULTILINGUAL AI<br>
+> ADVANCED TECHNOLOGY<br>
+> GLOBAL ACCESS<br>
+> INNOVATION WITHOUT LIMITS
+</div>
+</div>
 </main>
+<footer>© 2026 ZINO AI — POWERED BY INNOVATION</footer>
 </body>
-</html>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-const canvas = document.getElementById("brainCanvas");
-const scene = new THREE.Scene();
-
-const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-camera.position.z = 5;
-
-const renderer = new THREE.WebGLRenderer({
-  canvas: canvas,
-  alpha: true,
-  antialias: true
-});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-const brain = new THREE.Group();
-scene.add(brain);
-
-// العقل ثلاثي الأبعاد
-const geometry = new THREE.BufferGeometry();
-const positions = [];
-const colors = [];
-
-for (let i = 0; i < 7000; i++) {
-  const side = Math.random() < 0.5 ? -1 : 1;
-  const x = side * (0.15 + Math.random() * 0.9);
-  const y = (Math.random() - 0.5) * 1.8;
-  const z = (Math.random() - 0.5) * 1.3;
-
-  if (
-    (x*x)/1.1 + (y*y)/0.85 + (z*z)/0.7 > 1
-  ) continue;
-
-  positions.push(x, y, z);
-
-  const color = new THREE.Color();
-  color.setHSL(0.72 + Math.random()*0.12, 1, 0.65);
-  colors.push(color.r, color.g, color.b);
-}
-
-geometry.setAttribute(
-  "position",
-  new THREE.Float32BufferAttribute(positions, 3)
-);
-geometry.setAttribute(
-  "color",
-  new THREE.Float32BufferAttribute(colors, 3)
-);
-
-const material = new THREE.PointsMaterial({
-  size: 0.025,
-  vertexColors: true,
-  transparent: true,
-  opacity: 0.95,
-  blending: THREE.AdditiveBlending
-});
-
-const brainModel = new THREE.Points(geometry, material);
-brain.add(brainModel);
-
-// حلقات ضوئية
-for (let i = 0; i < 3; i++) {
-  const ring = new THREE.Mesh(
-    new THREE.TorusGeometry(1.45 + i*0.15, 0.008, 8, 100),
-    new THREE.MeshBasicMaterial({
-      color: i === 1 ? 0x45ddff : 0x9560ff,
-      transparent: true,
-      opacity: 0.6
-    })
-  );
-  ring.rotation.x = Math.PI / 2 + i * 0.4;
-  brain.add(ring);
-}
-
-scene.add(new THREE.AmbientLight(0xffffff, 1));
-
-function resize() {
-  const width = canvas.clientWidth;
-  const height = canvas.clientHeight;
-  renderer.setSize(width, height, false);
-  camera.aspect = width / height;
-  camera.updateProjectionMatrix();
-}
-
-window.addEventListener("resize", resize);
-resize();
-
-function animate() {
-  requestAnimationFrame(animate);
-  brain.rotation.y += 0.004;
-  brain.rotation.x = Math.sin(Date.now() * 0.0005) * 0.12;
-  renderer.render(scene, camera);
-}
-
-animate();
-
-// تجربة المحادثة
-function ask() {
-  const input = document.getElementById("question");
-  const reply = document.getElementById("reply");
-  if (!input.value.trim()) return;
-
-  reply.textContent =
-    "You: " + input.value +
-    " | ZINO AI Demo — Real AI connection coming soon.";
-
-  input.value = "";
-}
-</script>
-sb_publishable_FHC1A9xIYyLtlYlzY47z5A_7OUW328F<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
-const SUPABASE_URL = "ضع_رابط_المشروع_هنا";
-const SUPABASE_KEY = "ضع_Publishable_Key_هنا";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-</script>
-</body><script>
-async function signUp() {
-  const email = document.getElementById("email").value;
-  const password = document.getElementById("password").value;
-
-  const { data, error } = await supabaseClient.auth.signUp({
-    email,
-    password
-  });
-
-  document.getElementById("authMessage").textContent =
-    error ? error.message : "Check your email to confirm your account!";
-}
-
-async function signIn() {
-  const email = document.getElementById("email").value;
-  const password = document.getElementById("password").value;
-
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  document.getElementById("authMessage").textContent =
-    error ? error.message : "Welcome to ZINO AI!";
-}
-</script>
 </html>
